@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import { Scene3D } from "./Scene3D";
 
 export const Hero3D = () => {
@@ -82,6 +82,27 @@ export const Hero3D = () => {
           className="h-[600px] relative"
         >
           <Scene3D />
+          {/* Explore icon overlay */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 1, duration: 0.5 }}
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
+          >
+            <Button
+              size="lg"
+              className="bg-primary/90 hover:bg-primary backdrop-blur-md border border-primary/50 rounded-full px-6 py-6 shadow-lg glow-primary group"
+              onClick={() => {
+                document.getElementById('products')?.scrollIntoView({ 
+                  behavior: 'smooth',
+                  block: 'start'
+                });
+              }}
+            >
+              <Compass className="h-6 w-6 mr-2 group-hover:rotate-90 transition-transform duration-300" />
+              <span className="font-semibold">Explore</span>
+            </Button>
+          </motion.div>
         </motion.div>
       </div>
     </section>

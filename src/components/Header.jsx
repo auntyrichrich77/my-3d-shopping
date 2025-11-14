@@ -15,7 +15,6 @@ import {
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Slider } from "@/components/ui/slider";
-import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { allProducts } from "@/data/sections";
 import { useCart } from "@/context/CartContext";
@@ -276,8 +275,8 @@ export const Header = () => {
     }
 
     return (
-      <div className="flex h-full flex-col">
-        <div className="flex-1 space-y-4 overflow-y-auto pr-2">
+      <div className="flex h-full flex-col overflow-hidden">
+        <div className="flex-1 space-y-4 overflow-y-auto overflow-x-hidden pr-2 min-h-0">
           {cartItems.map(({ product, quantity }) => (
             <div
               key={product.id}
@@ -342,7 +341,7 @@ export const Header = () => {
           ))}
         </div>
 
-        <div className="mt-6 space-y-4 rounded-2xl border border-border/60 bg-secondary/80 p-4 backdrop-blur">
+        <div className="mt-6 space-y-4 rounded-2xl border border-border/60 bg-secondary/80 p-4 backdrop-blur flex-shrink-0">
           <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground">Subtotal</span>
             <span className="font-semibold text-foreground">
@@ -413,26 +412,7 @@ export const Header = () => {
             {renderSearchResult("desktop")}
           </form>
         </div>
-
         <div className="ml-auto flex items-center gap-4">
-          <NavigationMenu className="hidden md:flex rounded-full border border-border/60 bg-background/60 px-1 py-1 backdrop-blur-xl">
-            <NavigationMenuList className="flex items-center gap-1 text-sm font-medium">
-              {[
-                { href: "#products", label: "Products" },
-                { href: "#featured", label: "Featured" },
-                { href: "#about", label: "About" },
-              ].map((link) => (
-                <NavigationMenuItem key={link.href}>
-                  <NavigationMenuLink
-                    href={link.href}
-                    className="inline-flex items-center rounded-full px-4 py-2 text-foreground/80 transition-colors hover:bg-primary/10 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-                  >
-                    {link.label}
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              ))}
-            </NavigationMenuList>
-          </NavigationMenu>
 
           <Dialog open={experienceOpen} onOpenChange={setExperienceOpen}>
             <DialogTrigger asChild>
@@ -528,21 +508,6 @@ export const Header = () => {
                   />
                   {renderSearchResult("mobile")}
                 </form>
-                <div className="flex flex-col gap-3">
-                  {[
-                    { href: "#products", label: "Products" },
-                    { href: "#featured", label: "Featured" },
-                    { href: "#about", label: "About" },
-                  ].map((link) => (
-                    <a
-                      key={`mobile-${link.href}`}
-                      href={link.href}
-                      className="rounded-full border border-border/60 px-4 py-3 text-center text-sm font-semibold text-foreground/80 transition-all hover:border-primary/60 hover:text-primary"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
                 <Button
                   className="w-full bg-primary hover:bg-primary/90"
                   onClick={() => setExperienceOpen(true)}
@@ -571,9 +536,9 @@ export const Header = () => {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="flex h-full w-full flex-col gap-6 border-border/80 bg-background/95 px-6 py-8 text-left sm:max-w-md"
+              className="flex h-full w-full flex-col gap-6 border-border/80 bg-background/95 px-6 py-8 text-left sm:max-w-md overflow-hidden"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between flex-shrink-0">
                 <div>
                   <p className="text-sm uppercase tracking-[0.4em] text-muted-foreground">Cart</p>
                   <h2 className="text-2xl font-semibold text-foreground">Ready for checkout</h2>
@@ -584,7 +549,9 @@ export const Header = () => {
               </span>
             )}
               </div>
-              {renderCartContent()}
+              <div className="flex-1 overflow-hidden">
+                {renderCartContent()}
+              </div>
             </SheetContent>
           </Sheet>
 

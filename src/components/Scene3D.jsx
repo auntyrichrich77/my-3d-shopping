@@ -1,4 +1,7 @@
 import { motion } from "framer-motion";
+import { Compass } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 
 const productImages = [
   "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80",
@@ -12,6 +15,8 @@ const productImages = [
 ];
 
 export const Scene3D = () => {
+  const navigate = useNavigate();
+
   return (
     <div className="w-full h-full flex flex-col justify-center gap-8 overflow-hidden">
       {/* Top row - scrolling left to right */}
@@ -96,6 +101,17 @@ export const Scene3D = () => {
             </div>
           ))}
         </motion.div>
+      </div>
+      <div className="flex justify-end">
+        <Button
+          size="icon"
+          variant="outline"
+          className="rounded-full border-border/60 bg-background/70 backdrop-blur hover:border-primary/60"
+          onClick={() => navigate("/products")}
+        >
+          <Compass className="h-5 w-5 text-primary" />
+          <span className="sr-only">Explore products</span>
+        </Button>
       </div>
     </div>
   );

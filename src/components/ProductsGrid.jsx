@@ -218,12 +218,8 @@ export const ProductsGrid = () => {
                     </div>
 
                     <div className="relative rounded-2xl border border-border/40 bg-background/40 p-4">
-                      <motion.div
-                        className="flex gap-4"
-                        animate={{ x: ["0%", "-50%"] }}
-                        transition={{ duration: 18, ease: "linear", repeat: Infinity }}
-                      >
-                        {[...previewImages, ...previewImages].map((image, imageIndex) => (
+                      <div className="flex gap-4 overflow-x-auto pb-2">
+                        {previewImages.map((image, imageIndex) => (
                           <div
                             key={`${section.id}-preview-${imageIndex}`}
                             className="relative h-28 w-28 flex-shrink-0 overflow-hidden rounded-2xl border border-border/50"
@@ -237,7 +233,7 @@ export const ProductsGrid = () => {
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                           </div>
                         ))}
-                      </motion.div>
+                      </div>
                     </div>
                   </div>
                 </motion.button>
